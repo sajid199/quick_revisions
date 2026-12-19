@@ -162,6 +162,7 @@ h2{font-size:18px;margin:26px 0 10px}
 .ph{border:0;color:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;transition:transform .15s,box-shadow .15s;opacity:.78}
 .ph b{display:block;font-size:14px}
 .ph span{display:block;font-size:12px;margin-top:4px;background:rgba(255,255,255,.22);border-radius:6px;padding:2px 0}
+.ph .phase-time{display:block;font-size:10.5px;font-weight:700;line-height:1.35;margin-top:5px;background:rgba(255,255,255,.14);border-radius:6px;padding:3px 4px;white-space:nowrap}
 .ph.on{opacity:1;transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .ph:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:14px 0 6px}

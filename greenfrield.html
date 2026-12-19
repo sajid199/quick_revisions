@@ -97,14 +97,14 @@
 
 <script>
 const P=[
-{n:"Discover / Prepare",d:"Compliance and scope",c:"#2e9e4f",
+{n:"Discover / Prepare",d:"Compliance and scope",t:"Month 1 · Weeks 1–4",c:"#2e9e4f",
  blocks:[
   {h:"What we did",items:[
    "We understood the client's compliance needs: SOX, internal audit, and SoD controls.",
    "We defined the scope: which modules (ARA, BRM, EAM, ARM) and which connected systems (ECC, S/4HANA, etc.).",
    "We planned the GRC landscape: system setup, RFC connectors, and post-installation configuration."]}],
  tags:["SOX","Scope","Landscape"]},
-{n:"Explore",d:"Workshops and design",c:"#1f7ae0",
+{n:"Explore",d:"Workshops and design",t:"Months 2–3 · Weeks 5–13",c:"#1f7ae0",
  blocks:[
   {h:"What we did",items:[
    "We joined workshops with process owners, risk owners, and the audit team.",
@@ -112,7 +112,7 @@ const P=[
    "We did a fit-gap analysis: what the standard covers and what needed custom configuration.",
    "We designed approval workflows: who approves, how many levels, and who the risk owners are."]}],
  tags:["SoD matrix","Ruleset","Fit-gap"]},
-{n:"Realize",d:"Build and configure",c:"#7a3fc0",
+{n:"Realize",d:"Build and configure",t:"Months 4–7 · Weeks 14–30",c:"#7a3fc0",
  blocks:[
   {h:"GRC configuration",items:[
    "We set up connectors and ran synchronization jobs for authorization, user, and role data.",
@@ -125,7 +125,7 @@ const P=[
    "We built roles in PFCG and maintained SU24 proposal values.",
    "We controlled critical authorization objects such as S_TCODE, S_TABU_DIS, S_DEVELOP, and S_USER_GRP."]}],
  tags:["Connectors","BRM","ARM","EAM","PFCG"]},
-{n:"Testing",d:"Four layers of testing",c:"#c2410c",
+{n:"Testing",d:"Four layers of testing",t:"Months 8–10 · Weeks 31–42",c:"#c2410c",
  say:"Testing was done in multiple layers: unit testing, integration testing, security role testing, and UAT. Each layer had clear entry and exit criteria, and defects were tracked until closure.",
  blocks:[
   {h:"1. Unit testing (GRC configuration)",items:[
@@ -164,14 +164,14 @@ const P=[
    "Only after sign-off were the transports moved to production."]}],
  tags:["Unit","Integration","SU53","UAT","Regression"],
  close:"Our goal in testing was simple: no unexpected access, no unexpected SoD risk, and a smooth process for the business before go-live."},
-{n:"Deploy",d:"Cutover and go-live",c:"#ee7a14",
+{n:"Deploy",d:"Cutover and go-live",t:"Month 11 · Weeks 43–46",c:"#ee7a14",
  blocks:[
   {h:"What we did",items:[
    "We followed the cutover plan: final sync, transport of configuration to production, and data load.",
    "We trained users and prepared support documents.",
    "We supported go-live in the war room."]}],
  tags:["Cutover","Training","Go-live"]},
-{n:"Run (Hypercare)",d:"Stabilize and review",c:"#d9a000",
+{n:"Run (Hypercare)",d:"Stabilize and review",t:"Month 12 · Weeks 47–52",c:"#d9a000",
  blocks:[
   {h:"What we did",items:[
    "We tracked issues such as stuck workflows, agent determination errors, and sync failures.",
@@ -195,7 +195,7 @@ const CH_TEST=[
 const ph=document.getElementById("phases"),bar=document.getElementById("bar"),panel=document.getElementById("panel");
 P.forEach((p,i)=>{
  const b=document.createElement("button");b.className="ph";b.style.background=p.c;
- b.innerHTML="<b>"+p.n+"</b><span>"+p.d+"</span>";
+ b.innerHTML="<b>"+p.n+"</b><span>"+p.d+"</span><small class=\"phase-time\">"+p.t+"</small>";
  b.onclick=()=>show(i);ph.appendChild(b);
  const s=document.createElement("i");s.style.background=p.c;s.style.flex=1;bar.appendChild(s);
 });
