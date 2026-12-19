@@ -4,10 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ECC to S/4 Upgrade Steps – SAP Security Interview Guide</title>
-<meta name="description" content="Phase-wise SAP Security steps for an ECC to S/4HANA upgrade: SU25 steps, obsolete tcodes (BP, MIGO), meetings, testing, challenges and simple interview answers.">
+<meta name="description" content="Step-by-step SAP Security work in an ECC to S/4HANA conversion: SU24 and SU25 steps, obsolete tcodes (BP, MIGO), meetings, testing, challenges and simple interview answers.">
 <meta name="theme-color" content="#0B1E33">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/upgrade.css">
+<style>
+/* Section styles for this page. All classes start with u- so they do not clash with upgrade.css */
+.u-wrap{max-width:980px;margin:0 auto;padding:0 16px 40px;color:#14263b}
+.u-wrap h2{margin:44px 0 6px;font-size:1.5rem;line-height:1.25}
+.u-wrap h3{margin:0;font-size:1.1rem;line-height:1.3}
+.u-sub{margin:26px 0 8px;font-size:1.2rem}
+.u-wrap .u-num{min-width:38px;width:auto;padding:0 6px;border-radius:17px}
+.u-hint{margin:0 0 14px;color:#4a5b70;font-size:.95rem;line-height:1.5;max-width:70ch}
+.u-card{background:#fff;border:1px solid #d5dde8;border-radius:8px;padding:16px 18px;margin:0 0 12px;color:#14263b}
+.u-card p{margin:0 0 8px;line-height:1.55}
+.u-card ul,.u-card ol{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.u-card li{margin:3px 0}
+.u-intro{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:20px}
+.u-intro p{margin:0;flex:1 1 420px;line-height:1.55;font-size:1.05rem}
+.u-btn{font:inherit;font-size:.95rem;padding:10px 16px;border-radius:6px;border:1px solid #0B1E33;background:#fff;color:#0B1E33;cursor:pointer}
+.u-btn[aria-pressed="true"],.u-btn.solid{background:#0B1E33;color:#fff}
+.u-btn:focus-visible,.u-chip:focus-visible,.u-subnav a:focus-visible,.u-wrap summary:focus-visible,.u-wrap input:focus-visible{outline:3px solid #1f7ae0;outline-offset:2px}
+.u-subnav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.u-subnav a{padding:6px 12px;border:1px solid #c3cfdd;border-radius:999px;background:#fff;color:#0B1E33;text-decoration:none;font-size:.9rem}
+.u-subnav a:hover{background:#eef3f9}
+.u-say{margin:10px 0;padding:12px 14px;background:#eaf3ff;border-left:4px solid #1f7ae0;border-radius:0 6px 6px 0;font-size:1.05rem;line-height:1.55;color:#0B1E33}
+.u-say small{display:block;margin-bottom:4px;font-size:.8rem;color:#3a5a82}
+.u-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.u-acts .u-card{margin:0;border-top:4px solid var(--c,#1f7ae0)}
+.u-acts b{display:block;margin-bottom:4px}
+.u-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.u-chip{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid #c3cfdd;background:#fff;color:#0B1E33;cursor:pointer;text-decoration:none}
+.u-chip b{margin-right:4px}
+.u-step{background:#fff;border:1px solid #d5dde8;border-left:6px solid var(--c,#1f7ae0);border-radius:8px;padding:16px 18px;margin:0 0 14px;scroll-margin-top:16px}
+.u-step header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.u-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c,#1f7ae0);color:#fff;display:grid;place-items:center;font-weight:700}
+.u-when{margin-left:auto;font-size:.85rem;color:#4a5b70}
+.u-step h4{margin:12px 0 4px;font-size:.95rem}
+.u-step ul{margin:4px 0 0;padding-left:20px;line-height:1.6}
+.u-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.u-tag{padding:3px 10px;border-radius:4px;background:#eef1f5;color:#0B1E33;font-size:.85rem}
+.u-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.u-table th,.u-table td{padding:9px 10px;border-bottom:1px solid #e1e7ef;text-align:left;vertical-align:top;line-height:1.5}
+.u-table th{background:#f3f6fa}
+.u-scroll{overflow-x:auto}
+.u-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.u-two .u-card{margin:0}
+.u-big{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+.u-big .u-card{margin:0}
+.u-big b{display:block;font-size:1.6rem;margin-bottom:4px}
+.u-search{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c3cfdd;border-radius:6px;margin-bottom:10px}
+.u-note{margin:8px 0 0;font-size:.85rem;color:#4a5b70}
+.u-prog{height:8px;background:#e1e7ef;border-radius:4px;overflow:hidden;margin-top:6px}
+.u-prog i{display:block;height:100%;width:0;background:#2e9e4f;transition:width .2s}
+.u-chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;line-height:1.5;cursor:pointer}
+.u-chk input{margin-top:4px}
+.u-wrap details{background:#fff;border:1px solid #d5dde8;border-radius:8px;margin:0 0 8px;padding:0}
+.u-wrap summary{cursor:pointer;padding:12px 16px;font-weight:600;line-height:1.4}
+.u-wrap details p{margin:0;padding:0 16px 14px;line-height:1.55}
+.u-pitch{line-height:1.8;font-size:1.02rem}
+.u-pitch mark{background:#fff3b0;padding:0 3px;border-radius:3px}
+.u-foot{margin-top:36px;text-align:center;color:#4a5b70}
+body.im .u-detail{display:none}
+.u-imnote{display:none;margin:12px 0 0;padding:10px 14px;background:#fff8dc;border:1px solid #ecd98a;border-radius:6px;font-size:.95rem}
+body.im .u-imnote{display:block}
+@media (prefers-reduced-motion:reduce){.u-prog i{transition:none}}
+</style>
 </head>
 <body>
 <div class="sheet">
@@ -15,7 +77,7 @@
     <div class="title-block">
       <span class="eyebrow">ECC to S/4HANA · Security Interview Guide</span>
       <h1>ECC to S/4 Upgrade Steps</h1>
-      <p class="subtitle">What a SAP Security consultant does before, during and after the upgrade: SU25 steps, tcodes replaced by BP and MIGO, meetings, testing and challenges, in simple English.</p>
+      <p class="subtitle">What a SAP Security consultant does before, during and after the upgrade, step by step, with one simple line to say for each step.</p>
     </div>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="ecc.html">ECC Security</a>
@@ -29,59 +91,412 @@
     </nav>
   </header>
 
-  <div class="wrap">
-    <div class="card intro"><b>One sentence:</b> Before the upgrade I find what will break, during it I keep access safe, after it I fix the roles with the client’s approval and prove it with tests.<br><button class="mode" id="mode" aria-pressed="false">Interview mode: show only what to say</button></div>
-    <nav class="subnav" aria-label="Sections on this page"><a href="#story">Story</a><a href="#phases">T1 to T7</a><a href="#su25">SU25</a><a href="#tcodes">Tcodes</a><a href="#paths">Green vs Brown</a><a href="#prep">Checklist</a><a href="#meet">Meetings</a><a href="#test">Testing</a><a href="#chal">Challenges</a><a href="#pitch">60-sec answer</a></nav>
+  <div class="u-wrap">
+    <div class="u-card u-intro">
+      <p><b>One sentence:</b> Before the upgrade we find what will break, during it we keep access safe, and after it we fix the roles with the client’s approval and prove it with tests.</p>
+      <button class="u-btn" id="mode" aria-pressed="false">Interview mode: show only what to say</button>
+    </div>
+    <div class="u-imnote" id="imnote">Interview mode is on. Only the lines to say are shown. Tap the button again to see the full details.</div>
+    <nav class="u-subnav" aria-label="Sections on this page">
+      <a href="#story">Story</a><a href="#steps">Steps 1–8</a><a href="#su25">SU25 detail</a><a href="#tcodes">Tcodes</a><a href="#paths">Green vs Brown</a><a href="#prep">Checklist</a><a href="#meet">Meetings</a><a href="#test">Testing</a><a href="#chal">Challenges</a><a href="#pitch">60-sec answer</a>
+    </nav>
+
     <main>
+      <h2 id="story">1. The story in 3 acts</h2>
+      <p class="u-hint">Start every answer with this. Go deeper only if the interviewer asks.</p>
+      <div class="u-acts" id="acts"></div>
 
-<h2 id="story">1. The story in 3 acts</h2>
-<p class="hint">Start every answer with this. Then go deeper only if the interviewer asks.</p>
-<div class="grid" id="acts"></div>
+      <h2 id="steps">2. Step by step: what we do, in order</h2>
+      <p class="u-hint">Tap a number to jump to that step. Each step has a line you can say as it is.</p>
+      <div class="u-chips" id="chips"></div>
+      <div id="steplist"></div>
 
-<h2 id="phases">2. Phase-wise: T1 to T7</h2>
-<p class="hint">Same as the conversion overview diagram. Tap a milestone.</p>
-<div class="tl" id="tl"></div>
-<div class="card" id="tp" aria-live="polite"></div>
+      <h2 id="su25">3. SU25 in detail: before you start, then every step</h2>
+      <p class="u-hint">SAP ships new authorization proposals. SU25 brings them into our system and then into our roles. We run these steps in the development system only and move the result by transport. Step names can differ by release, so check the info icon in SU25 on your system.</p>
 
-<h2 id="su25">3. SU25 steps in simple words</h2>
-<p class="hint">Idea: SAP ships new authorization proposals. SU25 brings them into your system and then into your roles. Tap a step. Wording of 2a to 2d varies by release, so check the info icon in SU25. In the diagram they run after the upgrade as “Run Profile Generator”.</p>
-<div class="flow" id="flow"></div>
-<div class="card" id="fp" aria-live="polite"></div>
+      <h3 class="u-sub" id="su25-before">3A. Before we start</h3>
+      <p class="u-say"><small>Say this</small>“Before SU25 we make sure the technical conversion is finished, we back up the SU24 and role tables, we do not run step 1, and we freeze role changes.”</p>
+      <div class="u-detail">
+        <div class="u-card">
+          <h3>Tables to back up</h3>
+          <p class="u-note" style="margin:4px 0 10px">Export the content of these tables before any SU25 step. Ask Basis which export or backup method they prefer.</p>
+          <div class="u-scroll">
+            <table class="u-table">
+              <thead><tr><th>Table</th><th>What it holds</th><th>Maintained in</th><th>Why we back it up</th></tr></thead>
+              <tbody id="bk"></tbody>
+            </table>
+          </div>
+          <p class="u-note">Also keep a copy of the role transports and the review call decisions. Step 3 can carry status entries such as PRGN_STAT, so confirm in your system what the transport contains.</p>
+        </div>
+        <div class="u-card">
+          <h3>Prerequisites checklist</h3>
+          <ol id="prereq"></ol>
+        </div>
+      </div>
 
-<h2 id="tcodes">4. Tcodes that go away</h2>
-<div class="big"><div class="card"><b>BP</b>replaces roughly 30 vendor and customer tcodes (XK01, XD01, MK01, VD01, FK01, FD01 and similar)</div><div class="card"><b>MIGO</b>replaces a dozen or more MB tcodes (MB01, MB1A, MB1B, MB1C, MB11, MB31 and similar)</div></div>
-<div class="say"><small>How to say it</small>“The exact count depends on the release, so I take the final list from table <code>PRGN_CORR2</code> and report <code>PROFGEN_CORR_REPORT_2</code>.”</div>
-<div class="card more"><input type="search" id="q" placeholder="Search an old tcode, e.g. XK01 or MB1A" aria-label="Search tcodes">
-<div class="scroll"><table><thead><tr><th>Old tcodes (examples)</th><th>Replaced by</th><th>Area</th></tr></thead><tbody id="tc"></tbody></table></div>
-<p class="note">Examples only. Confirm each tcode in your own system before telling the business.</p></div>
+      <h3 class="u-sub" id="su25-steps">3B. The steps, one by one</h3>
+      <div class="u-chips" id="su25chips"></div>
+      <div id="su25steps"></div>
 
-<h2 id="paths">5. Greenfield vs Brownfield</h2>
-<div class="two">
-<div class="card"><h3 style="margin:0">Brownfield (conversion)</h3><p class="note">Keep existing roles and fix them.</p><ol class="l"><li>Run <code>SU24_AUTO_REPAIR</code></li><li>Run SU25D, share which roles are affected</li><li>Share PRGN_CORR2 and PROFGEN_CORR_REPORT_2 reports</li><li>Review call with business, record decisions</li><li>SU25 2a / 2b / 2c</li><li>SU25 step 3: capture in TR</li></ol></div>
-<div class="card"><h3 style="margin:0">Greenfield (new install)</h3><p class="note">Start fresh and design roles properly.</p><ol class="l"><li>SU25 step 1</li><li>SU25 2a / 2b / 2c</li><li>SU25 step 3: capture in TR</li><li>Copy SAP roles to Z roles for functional team</li><li>Role design discussion, then role creation</li><li>Test IDs, UAT, go-live, hypercare</li></ol></div></div>
+      <h3 class="u-sub">3C. The order at a glance</h3>
+      <div class="u-card">
+        <p><b>Backup</b> → <b>2a</b> compare with SAP values → <b>2b</b> decide for each transaction → <b>2c</b> fix roles → <b>2d</b> fix roles with replaced tcodes → <b>3</b> transport → move roles through the landscape → test.</p>
+        <p class="u-note">Step 1 is not in this list on purpose. It is only for a new installation.</p>
+      </div>
 
-<h2 id="prep">6. Prerequisites checklist</h2>
-<p class="hint">Tick as you revise. Say the first five out loud.</p>
-<div class="card chk" id="chk"><b id="pc">0% ready</b><div class="prog"><i id="pb"></i></div></div>
+      <div class="u-detail">
+        <h2 id="tcodes">4. Tcodes that go away</h2>
+        <div class="u-big">
+          <div class="u-card"><b>BP</b>Replaces roughly 30 vendor and customer tcodes (XK01, XD01, MK01, VD01, FK01, FD01 and similar).</div>
+          <div class="u-card"><b>MIGO</b>Replaces a dozen or more MB tcodes (MB01, MB1A, MB1B, MB1C, MB11, MB31 and similar).</div>
+        </div>
+        <p class="u-say"><small>How to say it</small>“The exact count depends on the release, so we take the final list from table PRGN_CORR2 and report PROFGEN_CORR_REPORT_2.”</p>
+        <div class="u-card">
+          <input type="search" class="u-search" id="q" placeholder="Search an old tcode, for example XK01 or MB1A" aria-label="Search tcodes">
+          <div class="u-scroll">
+            <table class="u-table">
+              <thead><tr><th>Old tcodes (examples)</th><th>Replaced by</th><th>Area</th></tr></thead>
+              <tbody id="tc"></tbody>
+            </table>
+          </div>
+          <p class="u-note">Examples only. Confirm each tcode in your own system before telling the business.</p>
+        </div>
 
-<h2 id="meet">7. Meetings you attend</h2>
-<div class="pq" id="mt"></div>
+        <h2 id="paths">5. Greenfield vs Brownfield</h2>
+        <div class="u-two">
+          <div class="u-card">
+            <h3>Brownfield (conversion)</h3>
+            <p class="u-note">Keep the existing roles and fix them.</p>
+            <ol>
+              <li>Run SU24_AUTO_REPAIR</li>
+              <li>Run SU25D and share which roles are affected</li>
+              <li>Share the PRGN_CORR2 and PROFGEN_CORR_REPORT_2 reports</li>
+              <li>Review call with the business, record the decisions</li>
+              <li>SU25 steps 2a / 2b / 2c / 2d</li>
+              <li>SU25 step 3: capture in a transport request</li>
+            </ol>
+          </div>
+          <div class="u-card">
+            <h3>Greenfield (new install)</h3>
+            <p class="u-note">Start fresh and design the roles properly.</p>
+            <ol>
+              <li>SU25 step 1</li>
+              <li>SU25 steps 2a / 2b / 2c</li>
+              <li>SU25 step 3: capture in a transport request</li>
+              <li>Copy SAP roles to Z roles for the functional team</li>
+              <li>Role design discussion, then role creation</li>
+              <li>Test IDs, UAT, go-live, hypercare</li>
+            </ol>
+          </div>
+        </div>
 
-<h2 id="test">8. Testing you support</h2>
-<div class="grid" id="ts"></div>
+        <h2 id="prep">6. Prerequisites checklist</h2>
+        <p class="u-hint">Tick as you revise. Say the first five out loud.</p>
+        <div class="u-card u-chk" id="chk">
+          <b id="pc">0% ready</b>
+          <div class="u-prog"><i id="pb"></i></div>
+        </div>
 
-<h2 id="chal">9. Challenges and your answer</h2>
-<div class="pq" id="ch"></div>
+        <h2 id="meet">7. Meetings we attend</h2>
+        <div id="mt"></div>
 
-<h2 id="pitch">10. Your 60-second answer</h2>
-<p class="hint">Edit the highlighted parts with your own project details.</p>
-<div class="card"><div id="pt" contenteditable="true" spellcheck="false" style="line-height:1.8"></div><button class="go" id="copy">Copy answer</button></div>
-<div id="qa"></div>
-</main>
-    <div class="foot">Before: find what breaks. During: stay safe. After: fix, approve, prove.</div>
+        <h2 id="test">8. Testing we support</h2>
+        <div class="u-two" id="ts"></div>
+
+        <h2 id="chal">9. Challenges and our answer</h2>
+        <p class="u-hint">Use only the ones you really faced.</p>
+        <div id="ch"></div>
+      </div>
+
+      <h2 id="pitch">10. Your 60-second answer</h2>
+      <p class="u-hint">Edit the highlighted parts with your own project details, then copy.</p>
+      <div class="u-card">
+        <div class="u-pitch" id="pt" contenteditable="true" spellcheck="false"></div>
+        <p style="margin-top:12px"><button class="u-btn solid" id="copy">Copy answer</button></p>
+      </div>
+
+      <div class="u-detail">
+        <h2 id="qa-h">11. Likely follow-up questions</h2>
+        <div id="qa"></div>
+      </div>
+    </main>
+
+    <div class="u-foot">Before: find what breaks. During: stay safe. After: fix, approve, prove.</div>
   </div>
 </div>
-<script src="js/upgrade.js"></script>
+
+<script>
+/* ---------- Content ---------- */
+const ACTS=[
+ {c:"#2e9e4f",h:"Before: find what will break",t:"We run the standard checks, find obsolete tcodes, and tell the business which roles are affected."},
+ {c:"#ee7a14",h:"During: keep access safe",t:"At conversion and cutover we keep access tight: only needed users, final roles, no broad access."},
+ {c:"#7a3fc0",h:"After: fix, approve, prove",t:"We update the roles with the client’s approval, test them, and support hypercare with evidence."}
+];
+
+const STEPS=[
+ {c:"#2e9e4f",n:"Prepare and scope",w:"Before the upgrade",
+  say:"First we understand the scope: which systems, users and roles are in the conversion, and who approves role changes.",
+  do:["We join the kickoff and confirm the scope of the conversion.",
+      "We list the roles and users in scope, and clean up unused ones.",
+      "We confirm the role owners and approvers.",
+      "We agree how role changes are approved and transported.",
+      "We confirm the test systems and test IDs.",
+      "We check whether Fiori is in scope."],
+  tags:["Scope","Role owners","Transport plan","SUIM"]},
+ {c:"#2e9e4f",n:"Run the technical checks",w:"Before the upgrade",
+  say:"Before the conversion we run the standard checks, so we know exactly where we start.",
+  do:["We run SU24_AUTO_REPAIR to fix inconsistent SU24 data.",
+      "We run SU25D and note which roles will be affected.",
+      "We back up the SU22, SU24 and role tables (see section 3A).",
+      "We save the results as our baseline.",
+      "We do this in the development system first, before any role is changed."],
+  tags:["SU24_AUTO_REPAIR","SU25D","Baseline"]},
+ {c:"#2e9e4f",n:"Share the impact and get decisions",w:"Before the upgrade",
+  say:"We share a clear list of impacted roles and tcodes with the business, and we record every decision.",
+  do:["We share the PRGN_CORR2 table and PROFGEN_CORR_REPORT_2 report: which tcodes are replaced and which roles use them.",
+      "We share the list of affected roles.",
+      "We hold a review call with the business and role owners.",
+      "For each case we record the decision: keep, replace, or remove.",
+      "We keep the decisions in a tracker and get sign-off."],
+  tags:["PRGN_CORR2","PROFGEN_CORR_REPORT_2","Review call","Tracker"]},
+ {c:"#1f7ae0",n:"Bring in SAP’s new proposals (SU25)",w:"During the conversion",
+  say:"SAP ships new authorization proposals. We use SU25 to bring them in, compare them with our own SU24 values, and keep what we need.",
+  do:["We run SU25 steps 2a, 2b, 2c and 2d in the development system.",
+      "In 2b we decide, transaction by transaction, whether to take SAP’s new value or keep ours.",
+      "In 2c and 2d we fix the affected roles and regenerate the profiles.",
+      "We run step 3 and capture the SU24 changes in a transport request.",
+      "We move the transport through the landscape, then the roles.",
+      "Full detail is in section 3."],
+  tags:["SU25","2a","2b","2c","2d","3","Transport request"]},
+ {c:"#1f7ae0",n:"Fix the roles",w:"After the conversion",
+  say:"Then we update the roles: replace old tcodes with BP and MIGO, adjust the authorizations, and regenerate the profiles, always through approved change requests.",
+  do:["We replace obsolete tcodes in roles, for example XK01 with BP and MB1A with MIGO.",
+      "We update the role menus and the authorization data in PFCG.",
+      "We regenerate the profiles.",
+      "We add Fiori catalogs and groups if Fiori is in scope.",
+      "We check critical authorizations and run an SoD check if GRC is used."],
+  tags:["PFCG","BP","MIGO","Profile generation"]},
+ {c:"#7a3fc0",n:"Test",w:"After the conversion",
+  say:"We test with role-based test IDs, both positive and negative, and the business signs off.",
+  do:["We unit test roles with test IDs.",
+      "We support integration testing and UAT.",
+      "We run negative tests and SoD checks.",
+      "We fix defects through the approval process and retest.",
+      "We get role owner and business sign-off."],
+  tags:["Test IDs","SU53","ST01","STAUTHTRACE","UAT"]},
+ {c:"#ee7a14",n:"Cutover and go-live",w:"Go-live",
+  say:"At cutover we keep access tight: only the needed users, final roles in production, no broad access, and emergency access ready.",
+  do:["We freeze role changes before cutover.",
+      "We import the final roles to production through transports.",
+      "We limit user access during the conversion window.",
+      "We make sure no normal user has SAP_ALL.",
+      "We keep Firefighter access ready and monitored.",
+      "We validate key users before the system opens."],
+  tags:["Cutover","SAP_ALL","Firefighter"]},
+ {c:"#d9a000",n:"Hypercare and proof",w:"After go-live",
+  say:"After go-live we fix Day-1 access issues through proper approval, and we keep evidence for audit.",
+  do:["We triage access issues every day.",
+      "We find missing authorizations with SU53, ST01 and STAUTHTRACE.",
+      "We fix issues through a change request, not a quick fix.",
+      "We track every issue and every fix.",
+      "We prepare the evidence pack for audit."],
+  tags:["Hypercare","Evidence","Audit"]}
+];
+
+
+const PREREQ=[
+ "The technical upgrade or conversion is finished and Basis has handed the system over to us.",
+ "We work only in the development system, where roles are maintained. QA and production get the result by transport.",
+ "We have decided not to run step 1. It overwrites USOBT_C and USOBX_C, so our SU24 changes would be lost.",
+ "We downloaded USOBT_C and USOBX_C before the upgrade, so we can compare them with the values after the steps.",
+ "We backed up the tables in the backup table below.",
+ "SU24 data is consistent: SU24_AUTO_REPAIR was run and the result is saved.",
+ "Role changes and SU24 changes are frozen, so nobody changes data while we run the steps.",
+ "We know which tcodes are used in production roles, so we can start with the roles that matter most.",
+ "The review call decisions (keep, replace, remove) are recorded.",
+ "A transport request and the transport route are ready for step 3.",
+ "We have access to SU25, SU24, and PFCG in development, and time is reserved, because 2b and 2c are manual work.",
+ "We checked the info icon in SU25 for the step names and notes of this release."
+];
+
+const BACKUP=[
+ ["USOBT","SAP’s delivered default authorization values per tcode","SU22","Step 2a updates it with the new release defaults."],
+ ["USOBX","SAP’s delivered check indicators per tcode (is the object checked)","SU22","Step 2a updates it with the new release defaults."],
+ ["USOBT_C","Our customer authorization values per tcode","SU24","These hold our own changes. Step 2b can change them, so this is the most important backup."],
+ ["USOBX_C","Our customer check indicators per tcode","SU24","Same reason as USOBT_C."],
+ ["AGR_1250","Authorization data of roles","PFCG","Roles change in steps 2c and 2d. We need a way back."],
+ ["AGR_1251","Authorization field values of roles","PFCG","Same reason."],
+ ["AGR_1252","Organizational values of roles","PFCG","Same reason."],
+ ["AGR_DEFINE","Role definitions (header data)","PFCG","So we can compare or restore the role list."]
+];
+
+const SU25S=[
+ {k:"1",c:"#9aa5b1",n:"Initial fill of customer tables",w:"New installs only. We do not run it.",
+  say:"We do not run step 1 in a conversion, because it overwrites our SU24 changes. It is only for a new installation.",
+  does:["Copies SAP’s default values from USOBT and USOBX into the customer tables USOBT_C and USOBX_C.","Used once in the life of a system, at installation (greenfield)."],
+  we:["In a conversion we skip it.","In a greenfield we run it first, then continue with the other steps."],
+  tables:["USOBT","USOBX","USOBT_C","USOBX_C"],
+  watch:["Running it in an existing system overwrites the customer tables, and the values from the last release are lost."]},
+ {k:"2a",c:"#2e9e4f",n:"Preparation: compare with SAP values",w:"First step after backup",
+  say:"2a brings SAP’s new defaults into the SAP tables and prepares the comparison with our own SU24 values. It does not overwrite our changes.",
+  does:["Updates the SAP tables USOBT and USOBX with the objects and values of the new release.","Prepares the comparison between SAP’s new defaults and our customer tables."],
+  we:["We run it in development after the backup.","We check that it finished without errors and keep the log.","We note the new authorization objects that appear."],
+  tables:["USOBT","USOBX","USOBT_C (compared)","USOBX_C (compared)"],
+  watch:["Documentation differs a little between releases, so read the SU25 info icon first.","Do not start 2b until 2a is finished."]},
+ {k:"2b",c:"#1f7ae0",n:"Compare affected transactions",w:"The key decision step",
+  say:"2b is the key decision step. For each changed transaction we choose SAP’s new value or our own, so we only take what the business needs.",
+  does:["Lists the transactions where SAP’s new defaults differ from our customer values.","For each one we choose: adopt SAP’s new values or keep our modified values.","Transactions we never modified take SAP’s new values."],
+  we:["We go through the list with the decisions from the review call.","We adopt SAP’s values where we had no reason to change them.","We keep our values where the business has a real need, and record why.","We keep a log of every decision."],
+  tables:["USOBT_C","USOBX_C"],
+  watch:["Do not mass-accept the SAP values. It looks quick, but it creates much more work in 2c.","This step changes our customer tables, so the backup must be done."]},
+ {k:"2c",c:"#7a3fc0",n:"Roles to be checked",w:"Fix the affected roles",
+  say:"2c lists every role affected by the changes. We open each role in PFCG, adjust the authorizations, and regenerate the profile.",
+  does:["Shows the list of roles (SAP and custom) affected by the changes from 2a and 2b.","Helps us maintain each role and generate its profile."],
+  we:["We start with roles used in production and business-critical roles.","In PFCG we check new objects and changed values, and adjust them.","We keep organizational levels correct.","We generate the profile and mark the role as done.","We keep a tracker of every role we changed."],
+  tables:["AGR_1250","AGR_1251","AGR_1252","Profiles"],
+  watch:["Do not accept new values without checking them. It can create excess access.","Every changed role must be regenerated, or the change is not active."]},
+ {k:"2d",c:"#c2410c",n:"Roles with replaced transactions",w:"Fix old tcodes in roles",
+  say:"2d shows roles that still use old tcodes. We replace them with the new ones, for example XK01 with BP and MB1A with MIGO, and regenerate the profiles.",
+  does:["Lists roles that contain tcodes which were replaced, with the old tcode and the new tcode.","Helps us adjust the role menus."],
+  we:["We compare the list with the PRGN_CORR2 table and the PROFGEN_CORR_REPORT_2 report.","We replace old tcodes in the role menu with the new ones.","We check the authorization data again and regenerate the profile.","We tell the business about the new tcodes."],
+  tables:["PRGN_CORR2","AGR_1250","AGR_1251","Role menu"],
+  watch:["The wording and content of 2d can differ by release. Check what it shows in your system.","Check that users who had both old tcodes do not get unwanted combined access."]},
+ {k:"3",c:"#ee7a14",n:"Transport the customer tables",w:"Send the result to QA and production",
+  say:"Step 3 captures our SU24 changes in a transport request, so QA and production get exactly the same SU24 data as development.",
+  does:["Writes the changes made in the earlier steps (customer tables) into a transport request.","Moves the same SU24 data through the landscape."],
+  we:["We run it in development after 2a and 2b are complete.","We release the transport and import it into QA and production.","We import it before the role transports, so the SU24 data is ready first.","We transport the changed roles separately through PFCG."],
+  tables:["USOBT_C","USOBX_C","Status entries such as PRGN_STAT"],
+  watch:["This transport carries SU24 data, not the roles themselves.","Confirm in your system what the transport contains before import."]}
+];
+
+const TC=[
+ ["XK01, XK02, XK03","BP","Vendor"],
+ ["MK01, MK02, MK03","BP","Vendor (purchasing)"],
+ ["FK01, FK02, FK03","BP","Vendor (accounting)"],
+ ["XD01, XD02, XD03","BP","Customer"],
+ ["VD01, VD02, VD03","BP","Customer (sales)"],
+ ["FD01, FD02, FD03","BP","Customer (accounting)"],
+ ["MB01, MB1A, MB1B, MB1C","MIGO","Goods movement"],
+ ["MB11, MB31","MIGO","Goods movement"]
+];
+
+const PREP=[
+ "Scope, systems and landscape are known",
+ "List of roles and users in scope is ready",
+ "Role owners and approvers are named",
+ "Test systems and test IDs are ready",
+ "SU24_AUTO_REPAIR and SU25D results are saved",
+ "PRGN_CORR2 and PROFGEN_CORR_REPORT_2 reports are shared",
+ "Review call decisions are recorded in a tracker",
+ "Transport plan for the SU25 changes is agreed"
+];
+
+const MEET=[
+ ["Kickoff","Project team","Scope, timeline, and our security tasks."],
+ ["Weekly security sync","Security, Basis, functional team","Progress, blockers, and open decisions."],
+ ["Impacted roles review","Business and role owners","Decide keep, replace, or remove for each affected role."],
+ ["Role change approval","Role owners","Approve the role changes before they are transported."],
+ ["Cutover planning","Basis and project manager","User and role cutover steps and timing."],
+ ["Go / no-go","Steering group","Access readiness status."],
+ ["Hypercare daily call","Whole project team","Day-1 access issues and fixes."]
+];
+
+const TEST=[
+ ["Unit testing (roles)","We test each changed role with its own test ID, to check the user can do the job."],
+ ["Integration testing","We support end-to-end tests and fix authorization errors quickly with SU53 and traces."],
+ ["UAT","Business users test their daily work with role-based test IDs and sign off."],
+ ["Negative testing","We check the user cannot do anything outside the job, especially critical tcodes."],
+ ["SoD check","We run a risk analysis on the changed roles, so no new conflict goes live."],
+ ["Regression","After each fix we retest related roles so nothing else breaks."]
+];
+
+const CHAL=[
+ ["Many roles are affected by SAP’s new proposals","We start with business-critical roles first and group similar roles together."],
+ ["Users cannot find their old tcodes","We tell the business about the BP and MIGO replacements, update the role menus, and share a short guide."],
+ ["Authorizations are missing after conversion","We use SU53, ST01 and STAUTHTRACE to find the missing object, fix it in PFCG through an approved request, and retest."],
+ ["The business is slow to give decisions","We share a clear tracker with deadlines and escalate through the project manager."],
+ ["Custom Z tcodes and objects are not covered by SAP’s proposals","We check them with the functional and development teams and maintain SU24 for them."],
+ ["Fiori or OData access is missing (only if Fiori is in scope)","We check the catalogs, groups, and service activation, then retest."]
+];
+
+const QA=[
+ ["Why not just keep the old roles as they are?","Some tcodes are replaced in S/4, for example BP and MIGO, and SAP’s authorization proposals change. Old roles can break or miss access, so we check and fix them first."],
+ ["What is SU25 in simple words?","It brings SAP’s new authorization proposals into our system, so we can compare them with our SU24 values and update our roles."],
+ ["How do you know which tcodes are obsolete?","We take the list from table PRGN_CORR2 and the report PROFGEN_CORR_REPORT_2, then check which of our roles use them."],
+ ["How do you avoid access problems at go-live?","We test with role-based test IDs, get business sign-off, freeze role changes before cutover, and keep emergency access ready."]
+];
+
+/* ---------- Render ---------- */
+const $=id=>document.getElementById(id);
+const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
+
+$("acts").innerHTML=ACTS.map(a=>"<div class=\"u-card\" style=\"--c:"+a.c+"\"><b>"+a.h+"</b>"+a.t+"</div>").join("");
+
+$("chips").innerHTML=STEPS.map((s,i)=>"<a class=\"u-chip\" href=\"#step"+(i+1)+"\"><b>"+(i+1)+"</b>"+s.n+"</a>").join("");
+
+$("steplist").innerHTML=STEPS.map((s,i)=>
+ "<article class=\"u-step\" id=\"step"+(i+1)+"\" style=\"--c:"+s.c+"\">"
+ +"<header><span class=\"u-num\">"+(i+1)+"</span><h3>"+s.n+"</h3><span class=\"u-when\">"+s.w+"</span></header>"
+ +"<p class=\"u-say\"><small>Say this</small>“"+s.say+"”</p>"
+ +"<div class=\"u-detail\"><h4>What we do</h4><ul>"+li(s.do)+"</ul>"
+ +"<div class=\"u-tags\">"+s.tags.map(t=>"<span class=\"u-tag\">"+t+"</span>").join("")+"</div></div>"
+ +"</article>").join("");
+
+
+
+$("prereq").innerHTML=PREREQ.map(p=>"<li>"+p+"</li>").join("");
+$("bk").innerHTML=BACKUP.map(r=>"<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>").join("");
+$("su25chips").innerHTML=SU25S.map((x,i)=>"<a class=\"u-chip\" href=\"#su25s"+i+"\"><b>"+x.k+"</b>"+x.n+"</a>").join("");
+$("su25steps").innerHTML=SU25S.map((x,i)=>
+ "<article class=\"u-step\" id=\"su25s"+i+"\" style=\"--c:"+x.c+"\">"
+ +"<header><span class=\"u-num\">"+x.k+"</span><h3>"+x.n+"</h3><span class=\"u-when\">"+x.w+"</span></header>"
+ +"<p class=\"u-say\"><small>Say this</small>“"+x.say+"”</p>"
+ +"<div class=\"u-detail\"><h4>What it does</h4><ul>"+li(x.does)+"</ul>"
+ +"<h4>What we do</h4><ul>"+li(x.we)+"</ul>"
+ +"<h4>Tables involved</h4><div class=\"u-tags\">"+x.tables.map(t=>"<span class=\"u-tag\">"+t+"</span>").join("")+"</div>"
+ +"<h4>Watch out</h4><ul>"+li(x.watch)+"</ul></div>"
+ +"</article>").join("");
+
+function drawTc(f){
+ const k=(f||"").trim().toLowerCase();
+ const rows=TC.filter(r=>!k||r[0].toLowerCase().includes(k)||r[1].toLowerCase().includes(k)||r[2].toLowerCase().includes(k));
+ $("tc").innerHTML=rows.length?rows.map(r=>"<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>").join(""):"<tr><td colspan=\"3\">No match in these examples. Check the PRGN_CORR2 table in your system.</td></tr>";
+}
+drawTc("");
+$("q").addEventListener("input",e=>drawTc(e.target.value));
+
+const chk=$("chk");
+PREP.forEach((t,i)=>{
+ const l=document.createElement("label");
+ l.innerHTML="<input type=\"checkbox\"><span>"+(i+1)+". "+t+"</span>";
+ chk.appendChild(l);
+});
+function updateProg(){
+ const all=chk.querySelectorAll("input"),done=chk.querySelectorAll("input:checked").length;
+ const p=Math.round(done*100/all.length);
+ $("pc").textContent=p+"% ready";$("pb").style.width=p+"%";
+}
+chk.addEventListener("change",updateProg);
+
+$("mt").innerHTML=MEET.map(m=>"<details><summary>"+m[0]+"</summary><p><b>Who:</b> "+m[1]+"<br><b>Purpose:</b> "+m[2]+"</p></details>").join("");
+$("ts").innerHTML=TEST.map(t=>"<div class=\"u-card\"><h3>"+t[0]+"</h3><p style=\"margin-top:6px\">"+t[1]+"</p></div>").join("");
+$("ch").innerHTML=CHAL.map(c=>"<details><summary>"+c[0]+"</summary><p><b>Action:</b> "+c[1]+"</p></details>").join("");
+$("qa").innerHTML=QA.map(q=>"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>").join("");
+
+$("pt").innerHTML=
+"“I have around <mark>5.5 years</mark> of experience in SAP Security and GRC. In an ECC to S/4HANA conversion, we handled security in three parts. <b>Before</b> the upgrade, we ran the standard checks, SU24_AUTO_REPAIR and SU25D, and shared the PRGN_CORR2 and PROFGEN_CORR_REPORT_2 reports with the business, so they knew which roles and tcodes were affected. <b>During</b> the conversion, we ran the SU25 steps to bring in SAP’s new proposals and captured the changes in a transport request. <b>After</b> that, we replaced obsolete tcodes, for example XK01 with BP and MB1A with MIGO, regenerated the profiles, tested with test IDs and UAT, and supported go-live and hypercare. On our project, we worked on <mark>[your modules, roles or systems]</mark> and delivered <mark>[your result, for example zero critical access issues on Day 1]</mark>.”";
+
+$("copy").onclick=function(){
+ const t=$("pt").innerText;
+ const done=()=>{this.textContent="Copied";setTimeout(()=>this.textContent="Copy answer",1500)};
+ try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}
+};
+
+$("mode").onclick=function(){
+ const on=document.body.classList.toggle("im");
+ this.setAttribute("aria-pressed",on?"true":"false");
+};
+</script>
 <script src="js/nav-mobile.js"></script>
 </body>
 </html>
