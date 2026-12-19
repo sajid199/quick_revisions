@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,7 +51,7 @@
         <li><span class="code">PFCG</span><span class="desc">Role Maintenance</span></li>
         <li><span class="code">SUIM</span><span class="desc">User Information System</span></li>
         <li><span class="code">SU53</span><span class="desc">Displays last authorization check that failed</span></li>
-        <li><span class="code">ST01</span><span class="desc">System Trace (STAUTHTRACE for setting trace system‑wide)</span></li>
+        <li><span class="code">ST01</span><span class="desc">System Trace (STAUTHTRACE for setting trace system&#8209;wide)</span></li>
         <li><span class="code">PFUD</span><span class="desc">User Master Comparison</span></li>
         <li><span class="code">SUPC</span><span class="desc">Mass Generation of Profile</span></li>
         <li><span class="code">SU56</span><span class="desc">Display User Buffer</span></li>
@@ -69,7 +70,7 @@
       <h2>User Type in SAP</h2>
       <ul class="kv-list">
         <li><b>Dialog User:</b> individual interactive logins &mdash; personal access with standard checks and password expiration</li>
-        <li><b>System User:</b> background processing, system‑to‑system communication, scheduled tasks &mdash; no interactive login</li>
+        <li><b>System User:</b> background processing, system&#8209;to&#8209;system communication, scheduled tasks &mdash; no interactive login</li>
         <li><b>Communication User:</b> external RFC connections &mdash; secure programmatic access without GUI login</li>
         <li><b>Service User:</b> shared user for anonymous/multiple concurrent logins, limited interactive use &mdash; often for web services</li>
         <li><b>Reference User:</b> assigned to other users to grant additional roles/authorizations without direct logon capability (used when a user's profile assignment would exceed 312 profiles)</li>
@@ -90,11 +91,11 @@
         <li><code class="tbl">AGR_AGRS</code> Roles in composite roles</li>
         <li><code class="tbl">AGR_DEFINE</code> Role definition</li>
         <li><code class="tbl">AGR_TIME</code> Timestamp for role (including profile)</li>
-        <li><code class="tbl">USOBT_C</code> Relation transaction → authorization object</li>
+        <li><code class="tbl">USOBT_C</code> Relation transaction &rarr; authorization object</li>
         <li><code class="tbl">USOBX_C</code> Check table for USOBT_C</li>
-        <li><code class="tbl">TDDAT</code> Table authorization group → table relation</li>
+        <li><code class="tbl">TDDAT</code> Table authorization group &rarr; table relation</li>
         <li><code class="tbl">TBRG</code> Table authorization groups</li>
-        <li><code class="tbl">TRDIR</code> Program → authorization group relation</li>
+        <li><code class="tbl">TRDIR</code> Program &rarr; authorization group relation</li>
         <li><code class="tbl">E070</code> Stores transport requests &amp; tasks</li>
         <li><code class="tbl">TACT</code> Available activities in SAP system</li>
       </ul>
@@ -111,8 +112,8 @@
           <li><b>Composite Role:</b> groups multiple single roles together, simplifying user role assignment by bundling related authorizations</li>
         </ul>
         <ul class="kv-list" style="margin:0;">
-          <li><b>Derived Role:</b> inherits authorizations from a master role, allowing organizational‑level customization while keeping a consistent structure</li>
-          <li><b>Master Role:</b> a template role that acts as the source for derived roles &mdash; contains all authorizations without organizational values filled in</li>
+          <li><b>Derived Role:</b> inherits menu and authorization structure from a master role, carrying org&#8209;specific values and requiring its own generated profile</li>
+          <li><b>Master Role:</b> template role driving menu and authorization structure for derived roles (org values are typically left unmaintained as a design best practice, though not strictly prohibited)</li>
         </ul>
       </div>
     </div>
@@ -140,7 +141,7 @@
       <p>Both tables are used by <code class="tbl">SU24</code>.</p>
       <ul class="kv-list">
         <li><b>USOBX_C:</b> defines the status of authorization checks for authorization objects (check indicator = Yes/No), and whether check values are maintained in SU24.</li>
-        <li><b>USOBT_C:</b> defines the actual "values" maintained for check‑maintained authorization objects.</li>
+        <li><b>USOBT_C:</b> defines the actual "values" maintained for check&#8209;maintained authorization objects.</li>
       </ul>
     </div>
   </div>
@@ -152,11 +153,11 @@
       <div class="row3" style="margin-bottom:0;">
         <div>
           <div class="subhead">Check / No</div>
-          <p style="margin:0;">Authorization object is checked at t‑code execution, but no field value is proposed when the t‑code is added to the role menu.</p>
+          <p style="margin:0;">Authorization object is checked at t&#8209;code execution, but no field value is proposed when the t&#8209;code is added to the role menu.</p>
         </div>
         <div>
           <div class="subhead">Check / Yes</div>
-          <p style="margin:0;">Object is checked at execution and automatically pulled into the role when the t‑code is added to the menu &mdash; may or may not carry field values, depending on what's maintained in SU24.</p>
+          <p style="margin:0;">Object is checked at execution and automatically pulled into the role when the t&#8209;code is added to the menu &mdash; may or may not carry field values, depending on what's maintained in SU24.</p>
         </div>
         <div>
           <div class="subhead">Do Not Check</div>
@@ -171,12 +172,12 @@
     <div class="panel">
       <h2>SU25 Steps</h2>
       <ol class="flow">
-        <li><b>Step 1 — Initial Fill:</b> for new installations only; fills customer authorization proposal tables with SAP defaults. Skip Step 1 during upgrades.</li>
-        <li><b>Step 2a — Automatic Comparison:</b> after an upgrade, compare customer proposals with the updated SAP defaults from SU22.</li>
-        <li><b>Step 2b — Conflict and Adjustment:</b> review differences and resolve conflicts between customer-maintained and SAP-delivered proposals.</li>
-        <li><b>Step 2c — Affected Roles:</b> identify roles affected by proposal changes, then merge or adjust them and regenerate profiles as required.</li>
-        <li><b>Step 2d — Optional Checks:</b> perform additional checks when needed for the system and upgrade.</li>
-        <li><b>Step 3 — Backup and Transport:</b> back up the relevant data and transport approved changes according to the landscape process.</li>
+        <li><b>Step 1 &mdash; Initial Fill:</b> for new installations only; fills customer authorization proposal tables with SAP defaults. Skip Step 1 during upgrades.</li>
+        <li><b>Step 2a &mdash; Automatic Comparison:</b> after an upgrade, compare customer proposals with the updated SAP defaults from SU22.</li>
+        <li><b>Step 2b &mdash; Conflict and Adjustment:</b> review differences and resolve conflicts between customer-maintained and SAP-delivered proposals.</li>
+        <li><b>Step 2c &mdash; Affected Roles:</b> identify roles affected by proposal changes, then merge or adjust them and regenerate profiles as required.</li>
+        <li><b>Step 2d &mdash; Optional Checks:</b> perform additional checks when needed for the system and upgrade.</li>
+        <li><b>Step 3 &mdash; Backup and Transport:</b> back up the relevant data and transport approved changes according to the landscape process.</li>
       </ol>
     </div>
 
@@ -184,7 +185,7 @@
       <h2>Critical Authorization Objects</h2>
       <ul class="table-list">
         <li><code class="tbl">S_TABU_DIS</code> Protects tables using authorization groups with activity</li>
-        <li><code class="tbl">S_TABU_CLI</code> Protects cross‑client tables</li>
+        <li><code class="tbl">S_TABU_CLI</code> Protects cross&#8209;client tables</li>
         <li><code class="tbl">S_TABU_NAM</code> Table access control based on table name</li>
         <li><code class="tbl">S_PROGRAM</code> Controls running ABAP reports/programs via SA38</li>
         <li><code class="tbl">S_DEVELOP</code> Controls ABAP object access / debug access</li>
@@ -195,7 +196,7 @@
         <li><code class="tbl">S_BDC_MONI</code> Protects batch input monitoring</li>
         <li><code class="tbl">S_BTCH_JOB</code> Background job monitoring &amp; administration</li>
         <li><code class="tbl">S_BTCH_ADM</code> Background job administration</li>
-        <li><code class="tbl">S_BTCH_NAM</code> User‑level control for background job scheduling</li>
+        <li><code class="tbl">S_BTCH_NAM</code> User&#8209;level control for background job scheduling</li>
         <li><code class="tbl">S_ADMI_FCD</code> Basis administration &mdash; spool and monitoring</li>
       </ul>
     </div>
@@ -224,25 +225,25 @@
       <details class="expert-option" open>
         <summary>Option 1: Delete and Recreate Profile and Authorizations</summary>
         <ul>
-          <li><span class="option-mark negative" aria-hidden="true">×</span>Deletes old data, including customization</li>
-          <li><span class="option-mark positive" aria-hidden="true">✓</span>Loads fresh authorization data from SU24 for all T-codes in the menu</li>
-          <li><span class="option-mark note" aria-hidden="true">•</span>Use when old customization should be completely removed</li>
+          <li><span class="option-mark negative" aria-hidden="true">&times;</span>Deletes old data, including customization</li>
+          <li><span class="option-mark positive" aria-hidden="true">&#10003;</span>Loads fresh authorization data from SU24 for all T-codes in the menu</li>
+          <li><span class="option-mark note" aria-hidden="true">&bull;</span>Use when old customization should be completely removed</li>
         </ul>
       </details>
       <details class="expert-option" open>
         <summary>Option 2: Edit Old Status</summary>
         <ul>
-          <li><span class="option-mark positive" aria-hidden="true">✓</span>Keeps old data and customization as-is</li>
-          <li><span class="option-mark negative" aria-hidden="true">×</span>Does not pull authorization data for newly added T-codes</li>
-          <li><span class="option-mark note" aria-hidden="true">•</span>Use when only old authorization data needs editing</li>
+          <li><span class="option-mark positive" aria-hidden="true">&#10003;</span>Keeps old data and customization as-is</li>
+          <li><span class="option-mark negative" aria-hidden="true">&times;</span>Does not pull authorization data for newly added T-codes</li>
+          <li><span class="option-mark note" aria-hidden="true">&bull;</span>Use when only old authorization data needs editing</li>
         </ul>
       </details>
       <details class="expert-option" open>
         <summary>Option 3: Read Old Status and Merge with New Data <span class="recommended-label">Recommended</span></summary>
         <ul>
-          <li><span class="option-mark positive" aria-hidden="true">✓</span>Keeps old data and customization</li>
-          <li><span class="option-mark positive" aria-hidden="true">✓</span>Pulls authorization data for all T-codes, including new ones</li>
-          <li><span class="option-mark positive" aria-hidden="true">✓</span>Best option when the role menu changes</li>
+          <li><span class="option-mark positive" aria-hidden="true">&#10003;</span>Keeps old data and customization</li>
+          <li><span class="option-mark positive" aria-hidden="true">&#10003;</span>Pulls authorization data for all T-codes, including new ones</li>
+          <li><span class="option-mark positive" aria-hidden="true">&#10003;</span>Best option when the role menu changes</li>
         </ul>
       </details>
     </div>
@@ -294,11 +295,11 @@
     <div class="panel">
       <h2>Other Tables</h2>
       <ul class="table-list">
-        <li><code class="tbl">USOBT_C</code> Relation transaction → authorization object</li>
+        <li><code class="tbl">USOBT_C</code> Relation transaction &rarr; authorization object</li>
         <li><code class="tbl">USOBX_C</code> Check table for USOBT_C</li>
-        <li><code class="tbl">TDDAT</code> Table authorization group → table relation</li>
+        <li><code class="tbl">TDDAT</code> Table authorization group &rarr; table relation</li>
         <li><code class="tbl">TBRG</code> Table authorization groups</li>
-        <li><code class="tbl">TRDIR</code> Program → authorization group relation</li>
+        <li><code class="tbl">TRDIR</code> Program &rarr; authorization group relation</li>
         <li><code class="tbl">E070</code> Stores transport requests &amp; tasks</li>
         <li><code class="tbl">TACT</code> Available activities in SAP system</li>
       </ul>
@@ -313,22 +314,22 @@
       <p style="margin-bottom:12px;">In simple terms: SU24 is where you tell the Profile Generator <b>what to propose</b> for a transaction before anyone builds a role with it. Use it when:</p>
       <div class="qa-card">
         <div class="qa-q">Wrong link</div>
-        <p class="qa-a">An authorization object is <b>not linked correctly</b> to a transaction code &mdash; fix the transaction → object relationship in SU24.</p>
+        <p class="qa-a">An authorization object is <b>not linked correctly</b> to a transaction code &mdash; fix the transaction &rarr; object relationship in SU24.</p>
       </div>
       <div class="qa-card">
         <div class="qa-q">Bad default value</div>
-        <p class="qa-a">An authorization object has an <b>unacceptable default value</b> proposed &mdash; correct the value SU24 proposes when the t‑code is added to a role.</p>
+        <p class="qa-a">An authorization object has an <b>unacceptable default value</b> proposed &mdash; correct the value SU24 proposes when the t&#8209;code is added to a role.</p>
       </div>
       <div class="qa-card">
         <div class="qa-q">Reusable across roles</div>
         <p class="qa-a">You want a default that works for <b>every role</b> that will ever use the transaction &mdash; usually means leaving the field <b>blank</b> in SU24, so each role can maintain its own value instead of inheriting a fixed one.</p>
       </div>
-      <p style="margin-top:12px; margin-bottom:0;"><b>One-liner for the interview:</b> "SU24 controls what the Profile Generator proposes for a t‑code &mdash; I use it to fix incorrect object/t‑code links and bad default values, and to keep fields blank when different roles legitimately need different values."</p>
+      <p style="margin-top:12px; margin-bottom:0;"><b>One-liner for the interview:</b> "SU24 controls what the Profile Generator proposes for a t&#8209;code &mdash; I use it to fix incorrect object/t&#8209;code links and bad default values, and to keep fields blank when different roles legitimately need different values."</p>
     </div>
 
     <div class="panel">
       <h2>SU25 in Simple Terms</h2>
-      <p style="margin-bottom:12px;">SU25 is the <b>one‑time / post‑upgrade tool</b> that loads SAP's SU24 defaults into your customer tables and lets you compare them after an upgrade &mdash; SU24 is for ongoing, transaction‑by‑transaction maintenance.</p>
+      <p style="margin-bottom:12px;">SU25 is the <b>one&#8209;time / post&#8209;upgrade tool</b> that loads SAP's SU24 defaults into your customer tables and lets you compare them after an upgrade &mdash; SU24 is for ongoing, transaction&#8209;by&#8209;transaction maintenance.</p>
       <div class="qa-card">
         <div class="qa-q">Why use it</div>
         <p class="qa-a">After an SAP upgrade, new/changed authorization checks ship with new SU24 defaults. SU25 walks you through adopting them without losing what you already customized.</p>
@@ -344,66 +345,69 @@
       <p style="margin-top:12px; margin-bottom:0;"><b>One-liner for the interview:</b> "On upgrades, I use SU25 to compare and adjust SAP's updated proposals, identify affected roles, merge changes, and back up and transport them; I use SU24 for ongoing transaction-level proposal maintenance."</p>
     </div>
   </div>
-<div class="section-title">Mass Role, Profile &amp; Org Value Maintenance &mdash; T-codes</div>
 
-<div class="row1">
-  <div class="panel">
-    <h2>Mass Role Lifecycle (order to follow)</h2>
-    <ol class="mr-flow">
-      <li><b>SU24 / SU25</b> fix proposals first</li>
-      <li><b>PFCG</b> master role, then derived roles</li>
-      <li><b>PFCG</b> org values per derived role</li>
-      <li><b>SUPC</b> mass profile generation</li>
-      <li><b>PFUD</b> user master comparison if needed</li>
-      <li><b>Transport</b> DEV &rarr; QA &rarr; PRD</li>
-      <li><b>SU10</b> mass user assignment</li>
-      <li><b>SUIM</b> verify</li>
-    </ol>
-    <p style="margin:0;"><b>Interview one-liner:</b> "I fix SU24 first, build master and org-specific derived roles, generate profiles with SUPC, run PFUD if needed, transport through the landscape, then assign users and verify in SUIM."</p>
-  </div>
-</div>
+  <!-- Mass Role, Profile & Org Value Maintenance -->
+  <div class="section-title">Mass Role, Profile &amp; Org Value Maintenance &mdash; T-codes</div>
 
-<div class="row1">
-  <div class="panel">
-    <h2>T-code Table &mdash; What It Does and How to Explain It</h2>
-    <div class="mr-wrap">
-    <table class="mr-table">
-      <thead><tr><th>T-code</th><th>What it does</th><th>Use it when</th><th>How to say it in the interview</th></tr></thead>
-      <tbody>
-        <tr><td>SU24</td><td>Maintains the authorization objects, check indicators, and default field values that a transaction or application proposes in PFCG.</td><td>Before building roles or when proposal values are wrong or incomplete.</td><td class="mr-say">"If SU24 is wrong, that mistake gets copied into roles built from it, so I fix SU24 first."</td></tr>
-        <tr><td>SU25</td><td>Post-upgrade Profile Generator tool. Step 1 is for new installs only; upgrades use 2a (automatic comparison with SU22), 2b (conflict review and adjustment), 2c (affected-role list and merge), 2d (optional checks), and 3 (backup and transport).</td><td>After an upgrade, support pack, or feature pack in DEV, then transport approved changes.</td><td class="mr-say">"SU25 2a–2c updates proposals and flags affected roles; then I merge or adjust them and regenerate profiles in bulk with SUPC."</td></tr>
-        <tr><td>PFCG</td><td>Creates and maintains single, composite, master, and derived roles; manages menus, org levels, user assignments, and profile generation.</td><td>Building master or derived roles, adjusting authorizations, or generating a single role's profile.</td><td class="mr-say">"I maintain the menu and authorization structure in the master role, derive org-specific roles, set org levels, and generate profiles."</td></tr>
-        <tr><td>PFCG: Download / Upload (Role menu)</td><td>Exports and imports role definition and authorization data to or from a file, without user assignments or generated profiles.</td><td>Quick backups, sandbox/client copies, or disconnected systems where transports are not used.</td><td class="mr-say">"I use Role download/upload for backups or non-transport copies, then regenerate profiles and verify derivation links."</td></tr>
-        <tr><td>PFCG: Org. Levels (derived role)</td><td>Maintains org-specific values (company code, plant, sales org, etc.) on derived roles; profiles still require generation.</td><td>Creating or updating org-scoped variants of a master role.</td><td class="mr-say">"The master drives the structure; derived roles hold org-specific values and need their own generated profiles."</td></tr>
-        <tr><td>PFCG: Utilities / mass options (and PFCGMASSVAL)</td><td>Bulk operations for generation, comparison, transport/download, and org-level or field updates across roles using PFCGMASSVAL.</td><td>When touching many roles at once; not every org or authorization change is safe to bulk-edit without simulation.</td><td class="mr-say">"For bulk updates I simulate first, adjust derived roles if needed, and regenerate profiles with SUPC."</td></tr>
-        <tr><td>SUPC</td><td>Mass profile generation, with comparison and cleanup options, for selected roles.</td><td>After SU24/SU25 merges, transports, or when many roles have outdated or ungenerated profiles.</td><td class="mr-say">"I select the affected roles, run SUPC in the background, and review the log for errors."</td></tr>
-        <tr><td>PFUD</td><td>Mass user master comparison (PFCG_TIME_DEPENDENCY); reconciles assigned profiles/roles and handles time-dependent validity.</td><td>After role/profile changes or transports, and on a schedule for validity dates.</td><td class="mr-say">"Generating a role profile isn't the last step—PFUD keeps user master comparisons and time-based assignments in sync."</td></tr>
-        <tr><td>SU10</td><td>Mass user maintenance: assign/remove roles, update validity dates, lock/unlock, or set user groups.</td><td>Bulk role assignments or removals across many user IDs.</td><td class="mr-say">"I test on a small batch, check the SU10 log, and confirm effective access in SUIM."</td></tr>
-        <tr><td>SM37</td><td>Background job monitor and spool/job log viewer.</td><td>Tracking SUPC, PFUD, or scheduled security jobs and diagnosing failures.</td><td class="mr-say">"I check SM37 job logs to pinpoint which roles or users failed during a batch run."</td></tr>
-        <tr><td>SE09 / STMS</td><td>Transport Organizer (SE09) and Transport Management System (STMS) for releasing and importing transports.</td><td>Moving roles, PFCG changes, and approved SU25 table transports across landscapes.</td><td class="mr-say">"Roles are built in DEV and moved via transport—never edited directly in production."</td></tr>
-        <tr><td>SUIM</td><td>Information system for auditing users, roles, authorization objects, profiles, and change documents.</td><td>Verifying roles per user, users per role, org values, and post-change results.</td><td class="mr-say">"I verify in SUIM because a clean-looking PFCG screen doesn't guarantee what's active in the user master."</td></tr>
-      </tbody>
-    </table>
+  <div class="row1">
+    <div class="panel">
+      <h2>Mass Role Lifecycle (order to follow)</h2>
+      <ol class="mr-flow">
+        <li><b>SU24 / SU25</b> fix proposals first</li>
+        <li><b>PFCG</b> master role, then derived roles</li>
+        <li><b>PFCG</b> org values per derived role</li>
+        <li><b>SUPC</b> mass profile generation</li>
+        <li><b>PFUD</b> user master comparison if needed</li>
+        <li><b>Transport</b> DEV &rarr; QA &rarr; PRD</li>
+        <li><b>SU10</b> mass user assignment</li>
+        <li><b>SUIM</b> verify</li>
+      </ol>
+      <p style="margin:0;"><b>Interview one-liner:</b> "I fix SU24 first, build master and org-specific derived roles, generate profiles with SUPC, run PFUD if needed, transport through the landscape, then assign users and verify in SUIM."</p>
     </div>
-    <p class="mr-note"><b>Governance:</b> Menu paths and utilities vary by SAP release. Never edit AGR_* tables directly; use PFCG or approved mass tools so authorization and profile tables stay consistent.</p>
   </div>
-</div>
 
-<div class="row3">
-  <div class="panel">
-    <h2>Q: Create 200 roles fast?</h2>
-    <div class="qa-card"><p class="qa-a">Align on naming and SU24 proposals first, build the master role(s), derive org roles, maintain org levels, run <b>SUPC</b> (and <b>PFUD</b> if needed), transport through QA to PRD, test, then assign via <b>SU10</b> or identity governance and verify in <b>SUIM</b>.</p></div>
+  <div class="row1">
+    <div class="panel">
+      <h2>T-code Table &mdash; What It Does and How to Explain It</h2>
+      <div class="mr-wrap">
+      <table class="mr-table">
+        <thead><tr><th>T-code</th><th>What it does</th><th>Use it when</th><th>How to say it in the interview</th></tr></thead>
+        <tbody>
+          <tr><td>SU24</td><td>Maintains which authorization objects, check indicators, and default field values a transaction or application proposes in PFCG.</td><td>Before building roles or when proposal values are wrong or incomplete.</td><td class="mr-say">"If SU24 is wrong, that mistake gets copied into roles built from it, so I fix SU24 first."</td></tr>
+          <tr><td>SU25</td><td>Post-upgrade Profile Generator: Step 1 is for new installs only; upgrades use <b>2a</b> (auto-compare with SU22), <b>2b</b> (conflict/adjustment), <b>2c</b> (affected roles list/merge), <b>2d</b> (optional checks), and <b>3</b> (backup/transport).</td><td>After an upgrade, support pack, or feature pack in DEV (then transported).</td><td class="mr-say">"SU25 2a&ndash;2c updates proposals and flags affected roles; then I merge or adjust and regenerate profiles in bulk with SUPC."</td></tr>
+          <tr><td>PFCG</td><td>Creates and maintains single, composite, master, and derived roles; manages menus, org levels, user assignments, and profile generation.</td><td>Building master/derived roles, adjusting authorizations, or generating a single role's profile.</td><td class="mr-say">"I maintain the menu and authorization structure in the master role, derive org-specific roles, set org levels, and generate profiles."</td></tr>
+          <tr><td>PFCG: Role &rarr; Download / Upload (Utilities &rarr; Mass download)</td><td>Exports/imports role definition and authorization data to/from a file &mdash; <b>without</b> user assignments or generated profiles.</td><td>Quick backups, sandbox/client copies, or disconnected systems where transports aren't used.</td><td class="mr-say">"I use Role download/upload for backups or non-transport copies, then regenerate profiles and verify derivation links."</td></tr>
+          <tr><td>PFCG: Org. Levels (derived role)</td><td>Maintains org-specific values (company code, plant, sales org, etc.) on derived roles; profiles still require generation.</td><td>Creating or updating org-scoped variants of a master role.</td><td class="mr-say">"The master drives the structure; derived roles hold org-specific values and need their own generated profiles."</td></tr>
+          <tr><td>PFCG: Utilities / mass options (and PFCGMASSVAL)</td><td>Bulk operations (mass generation, comparison, transport/download, and PFCGMASSVAL for org-level/field updates across roles).</td><td>Touching many roles at once &mdash; noting that not every org/auth change is safely bulk-editable without simulation.</td><td class="mr-say">"For bulk updates I simulate first, adjust derived roles if needed, and regenerate profiles with SUPC."</td></tr>
+          <tr><td>SUPC</td><td>Mass profile generation (and comparison/cleanup options) for selected roles.</td><td>After SU24/SU25 merges, transports, or when many roles have outdated or ungenerated profiles.</td><td class="mr-say">"I select the affected roles, run SUPC in the background, and review the log for errors."</td></tr>
+          <tr><td>PFUD</td><td>Mass user master comparison (<code>PFCG_TIME_DEPENDENCY</code>); reconciles users' assigned profiles/roles and handles time-dependent validity.</td><td>After role/profile changes, transports, and on a scheduled basis for validity dates.</td><td class="mr-say">"Generating a role profile isn't the last step &mdash; PFUD keeps user master comparisons and time-based assignments in sync."</td></tr>
+          <tr><td>SU10</td><td>Mass user maintenance: assign/remove roles, update validity dates, lock/unlock, or set user groups.</td><td>Bulk role assignments or removals across many user IDs.</td><td class="mr-say">"I test on a small batch, check the SU10 log, and confirm effective access in SUIM."</td></tr>
+          <tr><td>SM37</td><td>Background job monitor and spool/job log viewer.</td><td>Tracking SUPC, PFUD, or scheduled security jobs and diagnosing failures.</td><td class="mr-say">"I check SM37 job logs to pinpoint which roles or users failed during a batch run."</td></tr>
+          <tr><td>SE09 / STMS</td><td>Transport Organizer (SE09) and Transport Management System (STMS) for releasing and importing transports.</td><td>Moving roles, PFCG changes, and approved SU25 table transports across landscapes.</td><td class="mr-say">"Roles are built in DEV and moved via transport &mdash; never edited directly in production."</td></tr>
+          <tr><td>SUIM</td><td>Information system for auditing users, roles, authorization objects, profiles, and change documents.</td><td>Verification: roles per user, users per role, org values, and post-change audits.</td><td class="mr-say">"I verify in SUIM because a clean-looking PFCG screen doesn't guarantee what's active in the user master."</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="mr-note"><b>Governance:</b> Menu paths and utilities vary by SAP release. Never edit AGR_* tables directly; use PFCG or approved mass tools so authorization and profile tables stay consistent. Transport behaviour for profiles and user assignments can also be influenced by <code>PRGN_CUST</code> switches (e.g., <code>PROFILE_TRANSPORT</code>, <code>USER_REL_IMPORT</code>).</p>
+    </div>
   </div>
-  <div class="panel">
-    <h2>Q: Change an org value in 100 roles?</h2>
-    <div class="qa-card"><p class="qa-a">Update org levels in the derived roles, using <b>PFCGMASSVAL</b> only after simulation and scope checks (or use targeted PFCG maintenance). Regenerate profiles with <b>SUPC</b>, run <b>PFUD</b> if required, transport, and verify in <b>SUIM</b>.</p></div>
+
+  <div class="row3">
+    <div class="panel">
+      <h2>Q: Create 200 roles fast?</h2>
+      <div class="qa-card"><p class="qa-a">Align on naming and <b>SU24</b> proposals first, build the master role(s), derive org roles, maintain org levels, run <b>SUPC</b> (and <b>PFUD</b> if needed), transport through QA to PRD, test, then assign via <b>SU10</b> or identity governance and verify in <b>SUIM</b>.</p></div>
+    </div>
+    <div class="panel">
+      <h2>Q: Change an org value in 100 roles?</h2>
+      <div class="qa-card"><p class="qa-a">Update the org levels in the derived roles (using <b>PFCGMASSVAL</b> only after simulation and scope checks, or targeted <b>PFCG</b> maintenance), regenerate profiles with <b>SUPC</b>, run <b>PFUD</b> if required, transport, and verify in <b>SUIM</b>.</p></div>
+    </div>
+    <div class="panel">
+      <h2>Q: Many roles are red after an upgrade?</h2>
+      <div class="qa-card"><p class="qa-a">Run <b>SU25</b> <b>2a</b>, <b>2b</b>, and <b>2c</b> (skipping Step 1 on upgrades), merge/adjust proposals as required, transport SU25 tables and roles per landscape rules, regenerate affected profiles with <b>SUPC</b>, and check <b>SM37</b> and <b>SUIM</b>.</p></div>
+    </div>
   </div>
-  <div class="panel">
-    <h2>Q: Many roles are red after an upgrade?</h2>
-    <div class="qa-card"><p class="qa-a">Skip Step 1 on upgrades. Run <b>SU25</b> 2a, 2b, and 2c; merge or adjust proposals, transport SU25 tables and roles per landscape rules, regenerate affected profiles with <b>SUPC</b>, then check <b>SM37</b> and <b>SUIM</b>.</p></div>
-  </div>
-</div>
-  <footer>SAP Security Cheat Sheet · Same layout system as the GRC AC &amp; BRF+/MSMP sheets</footer>
+
+  <footer>SAP Security Cheat Sheet &middot; Same layout system as the GRC AC &amp; BRF+/MSMP sheets</footer>
 </div>
 <script src="js/nav-mobile.js"></script>
 </body>
