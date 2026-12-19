@@ -334,45 +334,6 @@
       </ul>
     </div>
 
-    <!-- BRM -->
-    <div class="module-card brm">
-      <span class="badge">BRM</span>
-      <h3>Business Role Management</h3>
-      <p class="desc">Creates, manages, and maintains business roles &mdash; defines, models, and controls access roles for compliance and reduced SoD risk.</p>
-
-      <div class="subhead">Key features</div>
-      <ul class="kv-list">
-        <li>Centralized role management</li>
-        <li>Role modelling and design</li>
-        <li>Workflow‑based role approval</li>
-        <li>Role versioning &amp; history tracking</li>
-        <li>Segregation of Duties (SoD) analysis</li>
-      </ul>
-
-      <div class="subhead">Role types</div>
-      <div class="pill-row">
-        <span class="pill">SIN – Single</span><span class="pill">COM – Composite</span>
-        <span class="pill">BUS – Business</span><span class="pill">DRD – Derived</span>
-      </div>
-
-      <div class="subhead">Important tables</div>
-      <ul class="table-list">
-        <li><code class="tbl">GRACROLE</code> Roles available in GRC</li>
-        <li><code class="tbl">GRACROLEAPPRVR</code> Role approver</li>
-        <li><code class="tbl">GRACROLERELAT</code> Role relationship (Business→Composite→Single)</li>
-        <li><code class="tbl">GRACROLEREQ</code> Role request details</li>
-        <li><code class="tbl">GRACROLESTATUS</code> Role status table</li>
-        <li><code class="tbl">GRACROLETYPE</code> Role type table</li>
-      </ul>
-
-      <div class="subhead">Parameters (BRM)</div>
-      <ul class="param-list">
-        <li><span class="param-num">3004</span> PRD &mdash; default role status</li>
-        <li><span class="param-num">3005</span> No &mdash; reset role methodology on attribute change</li>
-        <li><span class="param-num">3014</span> Yes &mdash; allow role generation with permission‑level violations</li>
-      </ul>
-      <p style="font-size:12.3px; margin-top:2px;"><b>Role for Role Owner:</b> <code class="tbl">SAP_GRAC_ROLE_MGMT_ROLE_OWNER</code></p>
-    </div>
   </div>
 
   <div class="section-title">Emergency Access Management: Common Issues &amp; Fixes</div>
@@ -533,6 +494,55 @@
         <li><b>FF owner is also controller:</b> EAM</li>
       </ul>
     </div>
+  </div>
+
+  <div class="section-title">Business Role Management (BRM)</div>
+  <div class="row1">
+    <section class="panel brm-detail-panel" aria-labelledby="brm-reference-heading">
+      <h2 id="brm-reference-heading">Role management reference</h2>
+      <p class="brm-detail-intro">Creates, manages, and maintains business roles &mdash; defining, modelling, and controlling access roles for compliance and reduced SoD risk.</p>
+      <div class="brm-detail-grid">
+        <div class="brm-detail-block">
+          <div class="subhead">Key features</div>
+          <ul class="kv-list">
+            <li>Centralized role management</li>
+            <li>Role modelling and design</li>
+            <li>Workflow-based role approval</li>
+            <li>Role versioning and history tracking</li>
+            <li>Segregation of Duties (SoD) analysis</li>
+          </ul>
+        </div>
+        <div class="brm-detail-block">
+          <div class="subhead">Role types</div>
+          <div class="pill-row">
+            <span class="pill">SIN – Single</span>
+            <span class="pill">COM – Composite</span>
+            <span class="pill">BUS – Business</span>
+            <span class="pill">DRD – Derived</span>
+          </div>
+        </div>
+        <div class="brm-detail-block">
+          <div class="subhead">Important tables</div>
+          <ul class="table-list">
+            <li><code class="tbl">GRACROLE</code> Roles available in GRC</li>
+            <li><code class="tbl">GRACROLEAPPRVR</code> Role approver</li>
+            <li><code class="tbl">GRACROLERELAT</code> Role relationship (Business → Composite → Single)</li>
+            <li><code class="tbl">GRACROLEREQ</code> Role request details</li>
+            <li><code class="tbl">GRACROLESTATUS</code> Role status table</li>
+            <li><code class="tbl">GRACROLETYPE</code> Role type table</li>
+          </ul>
+        </div>
+        <div class="brm-detail-block">
+          <div class="subhead">Parameters (BRM)</div>
+          <ul class="param-list">
+            <li><span class="param-num">3004</span> PRD &mdash; default role status</li>
+            <li><span class="param-num">3005</span> No &mdash; reset role methodology on attribute change</li>
+            <li><span class="param-num">3014</span> Yes &mdash; allow role generation with permission-level violations</li>
+          </ul>
+        </div>
+      </div>
+      <p class="brm-owner-callout"><b>Role for Role Owner:</b> <code class="tbl">SAP_GRAC_ROLE_MGMT_ROLE_OWNER</code></p>
+    </section>
   </div>
 
   <footer>SAP GRC (AC) Cheat Sheet · Redesigned reference layout</footer>
