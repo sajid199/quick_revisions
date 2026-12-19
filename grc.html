@@ -375,6 +375,33 @@
     </div>
   </div>
 
+  <div class="section-title">Emergency Access Management: Common Issues &amp; Fixes</div>
+  <div class="row1">
+    <section class="panel" aria-labelledby="eam-issues-heading">
+      <h2 id="eam-issues-heading">Firefighter troubleshooting</h2>
+      <p class="eam-issues-intro">Common issues across setup, access, sessions, log review and closure. Confirm configuration and job names against your GRC release.</p>
+      <div class="eam-issues-wrap">
+        <table class="eam-issues-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Phase</th><th scope="col">Issue</th><th scope="col">Likely cause</th><th scope="col">How to resolve</th><th scope="col">Where to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="issue-number">1</th><td class="issue-phase">Setup</td><td>Backend system is unavailable when creating an FF ID or owner mapping</td><td>Connector is missing or not configured for the EAM scenario; RFC issue</td><td>Add the connector to the integration scenario, test the RFC, and confirm the connector is included for the SPM action.</td><td class="issue-check">SM59, SPRO (GRC integration)</td></tr>
+            <tr><th scope="row" class="issue-number">2</th><td class="issue-phase">Master data</td><td>FF ID has no or too few authorizations</td><td>FF role is not assigned to the FF ID, or its profile was not generated</td><td>Assign the FF role in PFCG, generate the profile, run PFUD, and test the FF ID in QA first.</td><td class="issue-check">PFCG, SUPC, PFUD, SUIM</td></tr>
+            <tr><th scope="row" class="issue-number">3</th><td class="issue-phase">Master data</td><td>FF ID has excessive access (SAP_ALL-like) or audit concerns</td><td>Broad role granted for convenience</td><td>Build FF roles by task and scope, remove SAP_ALL where policy allows, run risk analysis, and document the justification for critical access.</td><td class="issue-check">GRC ARA, SUIM</td></tr>
+            <tr><th scope="row" class="issue-number">4</th><td class="issue-phase">Master data</td><td>Owner or controller has left the company or is locked</td><td>No backup controller; offboarding check was missed</td><td>Reassign the owner and controller, define a backup controller, and include FF owners in the leaver process.</td><td class="issue-check">EAM master data, RSUSR200</td></tr>
+            <tr><th scope="row" class="issue-number">5</th><td class="issue-phase">Request and login</td><td>User cannot see any FF ID</td><td>No FF ID assignment, validity expired, or SPM role missing</td><td>Check the assignment and validity dates, extend or reassign as appropriate, verify the SPM role, and clear launchpad caches if applicable.</td><td class="issue-check">EAM master data, SU01</td></tr>
+            <tr><th scope="row" class="issue-number">6</th><td class="issue-phase">Request and login</td><td>FF login fails: "not authorized to use this firefighter ID"</td><td>Request is not approved, or validity has not started or has ended</td><td>Check the request or assignment status, complete the required approval, and correct the validity dates.</td><td class="issue-check">Access request status, EAM master data</td></tr>
+            <tr><th scope="row" class="issue-number">7</th><td class="issue-phase">Request and login</td><td>Reason code or ticket number error at login</td><td>Reason codes are not maintained in configuration</td><td>Maintain the reason codes in EAM configuration; change validation parameters only if policy permits.</td><td class="issue-check">SPRO (SPM configuration)</td></tr>
+            <tr><th scope="row" class="issue-number">8</th><td class="issue-phase">Session</td><td>Authorization error while working under the FF ID</td><td>FF role is missing an authorization object or required app access</td><td>Trace with STAUTHTRACE or SU53, update the FF role in DEV or QA, and transport the change. Do not change access directly in production.</td><td class="issue-check">STAUTHTRACE, SU53, SU24</td></tr>
+            <tr><th scope="row" class="issue-number">9</th><td class="issue-phase">Log review</td><td>Session activity is missing from the log report</td><td>Log sync job is unscheduled or failed; logging parameters are off</td><td>Schedule or rerun the log sync job, check its job log, confirm logging parameters, and rerun for the missing period.</td><td class="issue-check">SM37, SM20</td></tr>
+            <tr><th scope="row" class="issue-number">10</th><td class="issue-phase">Log review</td><td>Controller does not receive the log review request or email</td><td>Workflow sync is unscheduled, controller mapping is wrong, or SAPconnect has an issue</td><td>Schedule the workflow sync job, verify the controller, check the mail outbox and workflow log, then resend the item.</td><td class="issue-check">SM37, SOST, SCOT, SWI1</td></tr>
+            <tr><th scope="row" class="issue-number">11</th><td class="issue-phase">Log review</td><td>Workflow item is stuck in the controller's inbox</td><td>Agent was not found, or the work item is in error</td><td>Check the work item in SWI1, restart errored items in SWPR, and correct agent determination.</td><td class="issue-check">SWI1, SWPR</td></tr>
+            <tr><th scope="row" class="issue-number">12</th><td class="issue-phase">Closure</td><td>FF ID stays active after work is done, or assignment does not expire</td><td>User did not log off, maximum duration is not set, or expiry job is missing</td><td>Set the maximum duration, schedule the cleanup and expiry job, set a valid-to date on the FF ID, and lock the ID if misuse is suspected.</td><td class="issue-check">SM04, SM37, SU01</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
   <!-- Bottom row -->
   <div class="section-title">Roles, Ruleset &amp; Background Jobs</div>
   <div class="bottom-row">

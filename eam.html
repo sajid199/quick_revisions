@@ -1,0 +1,146 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Access Management: concepts, tables and parameters</title>
+<style>
+:root{--bg:#f6f7f5;--ink:#1d2a2e;--mute:#5b6b70;--line:#d5dcdc;--acc:#0b5d63;--soft:#e3eeee;--row:#fff;--warn:#8a3b12;--warnbg:#fbece3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding-top:36px}
+h1{font:600 28px/1.2 Georgia,"Times New Roman",serif;margin:0 0 8px}
+h2{font:600 19px/1.3 Georgia,serif;margin:34px 0 10px}
+h3{margin:0 0 6px;font-size:16px}
+p{margin:0 0 8px}
+.lead{color:var(--mute);max-width:70ch}
+code{font-family:Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--row);border:1px solid var(--line);padding:14px 16px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin:4px 0}
+.cen{border-top:4px solid var(--acc)}
+.dec{border-top:4px solid #b7791f}
+.tag{display:inline-block;margin-top:8px;padding:3px 9px;font-size:13px;font-weight:600;border-radius:3px}
+.tag.bad{background:var(--warnbg);color:var(--warn)}
+.tag.good{background:var(--soft);color:var(--acc)}
+.wrap{overflow-x:auto;border:1px solid var(--line);background:var(--row)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+th{background:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.key{background:var(--soft);border:1px solid var(--line);padding:12px 16px;margin-top:14px}
+.issues-intro{color:var(--mute);max-width:75ch;margin-bottom:12px}
+.issue-wrap{border-radius:8px}
+.issues-table{min-width:1050px}
+.issues-table th{position:sticky;top:0;z-index:1}
+.issues-table tbody tr:hover{background:#f3f8f8}
+.issues-table td:first-child{color:var(--mute);width:38px}
+.issues-table td.phase{font-weight:600;color:var(--acc);white-space:nowrap}
+.issues-table td.check{font-family:Consolas,monospace;font-size:12.5px;min-width:160px}
+footer{max-width:1100px;margin:30px auto 40px;padding:0 20px;color:var(--mute);font-size:13px}
+@media(max-width:640px){.issues-table th,.issues-table td{padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Emergency Access Management (EAM)</h1>
+<p class="lead">EAM controls temporary, high-privilege access to critical systems. It gives monitored "firefighter" access for emergency tasks.</p>
+</header>
+<main>
+
+<h2>Firefighter concept: how access is granted</h2>
+<div class="grid">
+<div class="box"><h3>ID based</h3>
+<p>A normal user ID is linked to a firefighter (FF) ID for 1 to 5 days.</p></div>
+<div class="box"><h3>Role based</h3>
+<p>An FF role is assigned to the user's own ID for the duration of the request.</p></div>
+</div>
+
+<h2>Centralized vs. decentralized EAM</h2>
+<div class="grid">
+<div class="box cen"><h3>Centralized EAM</h3>
+<ul>
+<li>The user ID exists in both the SAP GRC system and the backend system.</li>
+<li>Emergency tasks are started centrally with T-code <code>GRAC_EAM</code> / <code>GRAC_SPM</code>.</li>
+<li>Users log on to the GRC system and use their assigned Firefighter IDs (FFIDs) to reach backend systems.</li>
+<li>If GRC is down, emergency tasks cannot be performed in the backend.</li>
+</ul>
+<span class="tag bad">GRC downtime = blocked</span></div>
+<div class="box dec"><h3>Decentralized EAM</h3>
+<ul>
+<li>The user ID exists in the backend system.</li>
+<li>Emergency tasks run directly in each backend system.</li>
+<li>Firefighters log on to the backend systems and act independently through <code>/n/GRCPI/GRIA_EAM</code>.</li>
+<li>If GRC is down, emergency tasks can still be performed in the backend.</li>
+</ul>
+<span class="tag good">GRC-downtime resilient</span></div>
+</div>
+
+<div class="key"><b>What controls the mode: Parameter 4015</b>
+<div class="wrap" style="margin-top:10px"><table>
+<thead><tr><th>Mode</th><th>Parameter 4015</th></tr></thead>
+<tbody>
+<tr><td>Centralized</td><td><code>4015 = NO</code></td></tr>
+<tr><td>Decentralized</td><td><code>4015 = YES</code></td></tr>
+</tbody></table></div></div>
+
+<h2>Key tables and T-code</h2>
+<div class="wrap"><table>
+<thead><tr><th>Name</th><th>Type</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>GRACFFOWNER</code></td><td>Table</td><td>FF owners list</td></tr>
+<tr><td><code>GRACFFUSER</code></td><td>Table</td><td>FF ID's users</td></tr>
+<tr><td><code>GRACFFUSERT</code></td><td>Table</td><td>FF ID assignment details</td></tr>
+<tr><td><code>GRACOBJECTT</code></td><td>Table</td><td>Text table for FF ID and role</td></tr>
+<tr><td><code>GRAC_FFSESSION</code></td><td>T-code</td><td>FF log review status</td></tr>
+</tbody></table></div>
+
+<h2>Parameters (4000 series, EAM / FF)</h2>
+<div class="wrap"><table>
+<thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>4000</code></td><td>ID based or role based</td></tr>
+<tr><td><code>4001</code></td><td>Default firefighter validity period (days)</td></tr>
+<tr><td><code>4010</code></td><td>FF ID role</td></tr>
+<tr><td><code>4015</code></td><td>Centralized (NO) or decentralized (YES) firefighting</td></tr>
+</tbody></table></div>
+
+<h2>Quick comparison</h2>
+<div class="wrap"><table>
+<thead><tr><th>Point</th><th>Centralized</th><th>Decentralized</th></tr></thead>
+<tbody>
+<tr><td>Where the user ID exists</td><td>GRC and backend</td><td>Backend</td></tr>
+<tr><td>Entry point</td><td><code>GRAC_EAM</code> / <code>GRAC_SPM</code> in GRC</td><td><code>/n/GRCPI/GRIA_EAM</code> in the backend</td></tr>
+<tr><td>If GRC is down</td><td>Emergency tasks are blocked</td><td>Emergency tasks still work</td></tr>
+<tr><td>Parameter 4015</td><td>NO</td><td>YES</td></tr>
+</tbody></table></div>
+
+<h2>Common EAM issues and fixes</h2>
+<p class="issues-intro">A practical troubleshooting reference for Firefighter setup, access, sessions, log review and closure. Confirm configuration and job names against your GRC release.</p>
+<div class="wrap issue-wrap">
+<table class="issues-table">
+<thead><tr><th>#</th><th>Phase</th><th>Issue</th><th>Likely cause</th><th>How to resolve</th><th>Where to check</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="phase">Setup</td><td>Backend system is unavailable when creating an FF ID or owner mapping</td><td>Connector is missing or not configured for the EAM scenario; RFC issue</td><td>Add the connector to the integration scenario, test the RFC, and confirm the connector is included for the SPM action.</td><td class="check">SM59, SPRO (GRC integration)</td></tr>
+<tr><td>2</td><td class="phase">Master data</td><td>FF ID has no or too few authorizations</td><td>FF role is not assigned to the FF ID, or its profile was not generated</td><td>Assign the FF role in PFCG, generate the profile, run PFUD, and test the FF ID in QA first.</td><td class="check">PFCG, SUPC, PFUD, SUIM</td></tr>
+<tr><td>3</td><td class="phase">Master data</td><td>FF ID has excessive access (SAP_ALL-like) or audit concerns</td><td>Broad role granted for convenience</td><td>Build FF roles by task and scope, remove SAP_ALL where policy allows, run risk analysis, and document the justification for critical access.</td><td class="check">GRC ARA, SUIM</td></tr>
+<tr><td>4</td><td class="phase">Master data</td><td>Owner or controller has left the company or is locked</td><td>No backup controller; offboarding check was missed</td><td>Reassign the owner and controller, define a backup controller, and include FF owners in the leaver process.</td><td class="check">EAM master data, RSUSR200</td></tr>
+<tr><td>5</td><td class="phase">Request and login</td><td>User cannot see any FF ID</td><td>No FF ID assignment, validity expired, or SPM role missing</td><td>Check the assignment and validity dates, extend or reassign as appropriate, verify the SPM role, and clear launchpad caches if applicable.</td><td class="check">EAM master data, SU01</td></tr>
+<tr><td>6</td><td class="phase">Request and login</td><td>FF login fails: "not authorized to use this firefighter ID"</td><td>Request is not approved, or validity has not started or has ended</td><td>Check the request or assignment status, complete the required approval, and correct the validity dates.</td><td class="check">Access request status, EAM master data</td></tr>
+<tr><td>7</td><td class="phase">Request and login</td><td>Reason code or ticket number error at login</td><td>Reason codes are not maintained in configuration</td><td>Maintain the reason codes in EAM configuration; change validation parameters only if policy permits.</td><td class="check">SPRO (SPM configuration)</td></tr>
+<tr><td>8</td><td class="phase">Session</td><td>Authorization error while working under the FF ID</td><td>FF role is missing an authorization object or required app access</td><td>Trace with STAUTHTRACE or SU53, update the FF role in DEV or QA, and transport the change. Do not change access directly in production.</td><td class="check">STAUTHTRACE, SU53, SU24</td></tr>
+<tr><td>9</td><td class="phase">Log review</td><td>Session activity is missing from the log report</td><td>Log sync job is unscheduled or failed; logging parameters are off</td><td>Schedule or rerun the log sync job, check its job log, confirm logging parameters, and rerun for the missing period.</td><td class="check">SM37, SM20</td></tr>
+<tr><td>10</td><td class="phase">Log review</td><td>Controller does not receive the log review request or email</td><td>Workflow sync is unscheduled, controller mapping is wrong, or SAPconnect has an issue</td><td>Schedule the workflow sync job, verify the controller, check the mail outbox and workflow log, then resend the item.</td><td class="check">SM37, SOST, SCOT, SWI1</td></tr>
+<tr><td>11</td><td class="phase">Log review</td><td>Workflow item is stuck in the controller's inbox</td><td>Agent was not found, or the work item is in error</td><td>Check the work item in SWI1, restart errored items in SWPR, and correct agent determination.</td><td class="check">SWI1, SWPR</td></tr>
+<tr><td>12</td><td class="phase">Closure</td><td>FF ID stays active after work is done, or assignment does not expire</td><td>User did not log off, maximum duration is not set, or expiry job is missing</td><td>Set the maximum duration, schedule the cleanup and expiry job, set a valid-to date on the FF ID, and lock the ID if misuse is suspected.</td><td class="check">SM04, SM37, SU01</td></tr>
+</tbody>
+</table>
+</div>
+
+</main>
+<footer>Parameter numbers, table names and T-codes are as given in your notes. Confirm them in your GRC release before relying on them.</footer>
+</body>
+</html>
